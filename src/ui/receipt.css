@@ -1,0 +1,99 @@
+.receipt {
+  display: grid;
+  gap: 10px;
+  padding: 18px 16px;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.receipt header {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.receipt header img {
+  max-width: 96px;
+  max-height: 64px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.receipt header strong {
+  font-size: 20px;
+}
+.receipt-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 6px;
+  border-block: 1px dashed #777;
+}
+.receipt-note {
+  font-weight: 600;
+}
+.receipt-cancelled {
+  text-align: center;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  padding: 2px;
+}
+.receipt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.receipt td {
+  padding: 4px 0;
+  vertical-align: top;
+}
+.receipt td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.receipt tbody td span {
+  display: block;
+  color: #444;
+  font-size: 14px;
+}
+.receipt tfoot {
+  border-top: 1px dashed #777;
+}
+.receipt tfoot tr:first-child td {
+  padding-top: 8px;
+}
+.receipt-total td {
+  font-size: 20px;
+  font-weight: 700;
+}
+.receipt footer {
+  text-align: center;
+  border-top: 1px dashed #777;
+  padding-top: 8px;
+}
+/* On screen it looks like a torn-off strip of paper. */
+.receipt-paper {
+  max-width: 340px;
+  margin-inline: auto;
+  filter: drop-shadow(0 4px 12px rgb(6 30 34 / 18%));
+}
+.receipt-paper .receipt {
+  padding-bottom: 28px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+@media print {
+  .print-root .receipt {
+    padding: 2mm 1mm 6mm;
+    font-size: 12px;
+  }
+  .print-root .receipt header strong,
+  .print-root .receipt-total td {
+    font-size: 16px;
+  }
+  .print-root .receipt tbody td span {
+    color: #111;
+    font-size: 11px;
+  }
+}

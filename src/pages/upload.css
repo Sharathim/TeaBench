@@ -1,0 +1,234 @@
+.upload-start {
+  display: grid;
+  gap: 16px;
+  max-width: 900px;
+}
+.upload-start .card {
+  display: grid;
+  gap: 12px;
+}
+.drop {
+  justify-items: center;
+  text-align: center;
+  padding: 34px 20px;
+  border: 2px dashed var(--line-strong);
+}
+.drop.is-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.drop > svg {
+  color: var(--primary);
+}
+.drop .btn-row {
+  justify-content: center;
+}
+.drop label.btn {
+  cursor: pointer;
+}
+.drop input:focus-visible + label {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+}
+.upload-intro {
+  max-width: 70ch;
+  margin-bottom: 14px;
+  color: var(--ink-2);
+}
+.upload-note {
+  margin: 0 0 14px;
+}
+
+.grid-sheet {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.grid-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+.grid-row:focus {
+  outline: none;
+}
+.grid-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  text-align: left;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}
+.grid-line > span {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+.grid-line svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.grid-sheet > * + * {
+  border-top: 1px solid var(--line);
+}
+.grid-sheet .has-issue {
+  background: color-mix(in srgb, var(--out-soft) 45%, transparent);
+}
+.tone-out {
+  color: var(--out);
+}
+.tone-low {
+  color: var(--low);
+}
+.tone-new {
+  color: var(--primary);
+}
+.tone-plain {
+  color: var(--ink-2);
+}
+.cell {
+  display: grid;
+  gap: 3px;
+  grid-column: span 3;
+  min-width: 0;
+}
+.cell span {
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: var(--ink-2);
+}
+.cell-name {
+  grid-column: span 6;
+}
+.cell-stock,
+.cell-alertAt {
+  grid-column: span 3;
+}
+.cell input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.cell input::placeholder {
+  color: var(--ink-3);
+}
+.cell input[aria-invalid='true'] {
+  border-color: var(--out);
+  background: var(--out-soft);
+}
+.grid-note {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+.grid-actions {
+  display: flex;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+}
+.grid-actions .btn-quiet {
+  margin-left: -10px;
+}
+.grid-foot {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.upload-bar {
+  position: sticky;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-lifted);
+}
+.upload-bar p {
+  font-weight: 600;
+}
+.upload-bar .btn {
+  flex: 1 0 auto;
+}
+.upload-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 900px) {
+  .drop {
+    padding: 48px;
+  }
+  .upload-bar {
+    bottom: 16px;
+  }
+  .upload-bar .btn {
+    flex: none;
+  }
+  .grid-row {
+    grid-template-columns: minmax(170px, 2.2fr) 1.3fr 0.9fr 1fr 1fr 1.05fr 0.75fr 44px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px 5px 14px;
+    contain-intrinsic-size: auto 50px;
+  }
+  .grid-head {
+    padding-block: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .grid-head span {
+    padding-left: 10px;
+  }
+  .cell,
+  .cell-name,
+  .cell-stock,
+  .cell-alertAt {
+    grid-column: auto;
+    padding: 0;
+  }
+  .cell span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .cell input {
+    min-height: 40px;
+    border-color: transparent;
+    background: none;
+  }
+  .cell input:hover {
+    border-color: var(--line-strong);
+  }
+  .cell input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .grid-row .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .grid-note {
+    padding: 0 10px 6px;
+  }
+}

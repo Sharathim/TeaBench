@@ -1,0 +1,121 @@
+/* Anek Latin is drawn by Ek Type in Mumbai. The second file only holds the ₹ sign and accents. */
+@font-face {
+  font-family: 'Anek Latin';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Anek Latin';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/anek-latin/files/anek-latin-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+100-130, U+134-148, U+14A-151, U+154-17E, U+20A6-20A7, U+20A9-20AB, U+20AD-20AE, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+:root {
+  color-scheme: light;
+  --font: 'Anek Latin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ground: #f3f7f6;
+  --surface: #ffffff;
+  --sunken: #e9f0ef;
+  --hover: #f0f5f4;
+  --line: #dbe5e4;
+  --line-strong: #84989c;
+  --ink: #10292d;
+  --ink-2: #4a6166;
+  --ink-3: #566a6f;
+
+  --primary: #0b6b75;
+  --primary-hover: #095a63;
+  --on-primary: #ffffff;
+  --primary-soft: #d9eeee;
+  --on-primary-soft: #0a5560;
+
+  /* Marigold is kept for one thing: making and saving a bill. */
+  --cta: #f4b740;
+  --cta-hover: #eba92a;
+  --on-cta: #3a2300;
+
+  --low: #865200;
+  --low-soft: #fff0cf;
+  --out: #b3261e;
+  --out-soft: #fde8e6;
+  --ok: #1c6b43;
+  --ok-soft: #e0f3e8;
+
+  /* The two-tone painted wall behind an Indian tea stall. */
+  --wall-up: #16737c;
+  --wall-lo: #0c4f59;
+  --wall-line: #fbe9c6;
+  --on-wall: #ffffff;
+  --wood: #d79a55;
+  --wood-dark: #a86a2c;
+
+  --tea-top: #e9a24a;
+  --tea-deep: #a9480f;
+  --tea: #cf7a22;
+  --tea-out: #c9473d;
+  --glass-line: #4a6166;
+  --glass-empty: #e9f0ef;
+
+  --chart-profit: #007f9b;
+  --chart-cost: #cc7019;
+  --chart-loss: #c4362c;
+  --chart-grid: #e3ebea;
+  --chart-axis: #b6c5c5;
+
+  --shadow: 0 1px 2px rgb(12 50 56 / 6%), 0 6px 20px rgb(12 50 56 / 7%);
+  --shadow-lifted: 0 10px 40px rgb(6 30 34 / 22%);
+
+  --r-card: 16px;
+  --r-control: 12px;
+  --r-small: 8px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0b1618;
+  --surface: #132225;
+  --sunken: #0e1b1e;
+  --hover: #192b2f;
+  --line: #263c40;
+  --line-strong: #64797d;
+  --ink: #e8f1f0;
+  --ink-2: #a9bcbe;
+  --ink-3: #8ba0a3;
+
+  --primary: #4fc3cb;
+  --primary-hover: #6fd3da;
+  --on-primary: #05262a;
+  --primary-soft: #173a3f;
+  --on-primary-soft: #a5e3e7;
+
+  --low: #f3c265;
+  --low-soft: #3a2c0c;
+  --out: #ff9d94;
+  --out-soft: #421a17;
+  --ok: #7fd6a4;
+  --ok-soft: #12352a;
+
+  --wall-up: #175860;
+  --wall-lo: #0c353b;
+  --wall-line: #d9b97c;
+  --wood: #b87f42;
+  --wood-dark: #8a5722;
+
+  --tea: #d9862f;
+  --tea-out: #e0685e;
+  --glass-line: #93a8ab;
+  --glass-empty: #0e1b1e;
+
+  --chart-profit: #0fa0ad;
+  --chart-cost: #cc7a29;
+  --chart-loss: #e5645a;
+  --chart-grid: #22363a;
+  --chart-axis: #46605f;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-lifted: 0 12px 44px rgb(0 0 0 / 55%);
+}

@@ -1,0 +1,150 @@
+.hero {
+  height: 206px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  --stripe: 62%;
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  padding: 16px 0 0 18px;
+  max-width: 58%;
+}
+.hero-date {
+  font-size: 0.9375rem;
+}
+.hero h1 {
+  display: grid;
+  margin-top: 14px;
+  letter-spacing: 0;
+}
+.hero h1 span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.hero h1 strong {
+  font-size: clamp(2.5rem, 11vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.hero-profit {
+  margin-top: 22px;
+  max-width: 26ch;
+}
+.hero .scene {
+  width: 232px;
+  right: -28px;
+}
+.hero .tea-tag {
+  font-size: 0.75rem;
+  max-width: 68px;
+}
+.hero .tea-tag strong {
+  font-size: 1.0625rem;
+}
+
+.home-grid {
+  display: grid;
+  gap: 14px;
+}
+.home-grid > * {
+  min-width: 0;
+}
+/* The chart grows to match the card beside it. */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+.chart-card .chart {
+  flex: 1;
+}
+.low-list {
+  display: grid;
+}
+.low-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 9px;
+}
+.low-list li + li,
+.latest li + li {
+  border-top: 1px solid var(--line);
+}
+.low-list li > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.is-out {
+  color: var(--out);
+  font-weight: 550;
+}
+.all-good {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.more {
+  margin-right: -10px;
+}
+.low-list + .more {
+  margin: 8px 0 -6px -12px;
+}
+.latest a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto minmax(56px, auto);
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  color: inherit;
+  text-decoration: none;
+}
+.latest a:hover .clip {
+  text-decoration: underline;
+}
+.latest strong {
+  text-align: right;
+}
+.is-cancelled strong,
+.is-cancelled .clip {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+
+@media (min-width: 700px) {
+  .hero {
+    height: 268px;
+    --stripe: 63%;
+  }
+  .hero-text {
+    padding: 24px 0 0 32px;
+  }
+  .hero h1 {
+    margin-top: 16px;
+  }
+  .hero-profit {
+    margin-top: 40px;
+    font-size: 1.125rem;
+    max-width: none;
+  }
+  .hero .scene {
+    width: 380px;
+    right: 24px;
+  }
+  .hero .tea-tag {
+    font-size: 0.8125rem;
+    max-width: 92px;
+  }
+  .hero .tea-tag strong {
+    font-size: 1.5rem;
+  }
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}

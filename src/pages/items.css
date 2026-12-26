@@ -1,0 +1,123 @@
+.toolbar .search {
+  flex: 1 1 160px;
+}
+.toolbar-selects {
+  display: flex;
+  gap: 10px;
+  flex: 1 1 260px;
+}
+.toolbar-selects .input {
+  min-width: 0;
+}
+.items-table {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.items-head {
+  display: none;
+}
+.items-none {
+  padding: 28px 18px;
+}
+.items-foot {
+  margin-top: 10px;
+}
+.is-low {
+  color: var(--low);
+  font-weight: 550;
+}
+.item-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 69px;
+}
+.item-row + .item-row {
+  border-top: 1px solid var(--line);
+}
+.item-row:hover {
+  background: var(--hover);
+}
+.item-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border-radius: 10px;
+}
+/* The whole row opens the item; the stock button sits above that. */
+.item-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.item-action {
+  position: relative;
+  z-index: 1;
+}
+.item-name {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.item-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 0.9375rem;
+}
+.item-line > .num,
+.item-price {
+  font-weight: 650;
+}
+.item-stock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .toolbar .search {
+    flex: 1 1 200px;
+  }
+  .toolbar-selects {
+    flex: 0 1 350px;
+  }
+  .items-head,
+  .item-row {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 92px 92px 104px 186px 74px;
+    gap: 14px;
+    padding-inline: 18px;
+  }
+  .items-head {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .items-head span:nth-child(n + 2):nth-child(-n + 4),
+  .item-row > .num {
+    text-align: right;
+  }
+  .items-head span:last-child {
+    padding-left: 14px;
+  }
+  .item-row {
+    padding-block: 9px;
+    contain-intrinsic-size: auto 67px;
+  }
+  .item-stock {
+    gap: 8px;
+    padding-left: 14px;
+  }
+}

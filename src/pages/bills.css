@@ -1,0 +1,77 @@
+.toolbar .period {
+  margin-left: -8px;
+}
+.bills {
+  padding: 8px 6px;
+}
+.bills-sum {
+  padding: 10px 12px 12px;
+  color: var(--ink-2);
+}
+.bills-sum strong {
+  color: var(--ink);
+  font-size: 1.375rem;
+}
+.bills li {
+  border-top: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 62px;
+}
+.bills li button {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.bills li button:hover {
+  background: var(--hover);
+}
+.bill-no {
+  color: var(--ink-2);
+}
+.bill-what {
+  display: grid;
+  min-width: 0;
+}
+.bills .is-cancelled strong,
+.bills .is-cancelled .clip {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+.bills li button > strong {
+  grid-column: 4;
+  text-align: right;
+}
+.push {
+  margin-left: auto;
+}
+.cancel-ask {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.cancel-ask .btn-danger {
+  background: var(--out-soft);
+}
+.bill-profit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+@media (max-width: 599px) {
+  .toolbar .search {
+    flex-basis: 100%;
+  }
+  .toolbar .date-btn {
+    margin-left: auto;
+  }
+  .sheet-foot .btn-danger.push {
+    padding-inline: 8px;
+  }
+}

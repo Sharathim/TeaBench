@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Tea Bench</title>
+    <meta name="description" content="Billing, stock and profit reports for your tea shop." />
+    <meta name="theme-color" content="#f3f7f6" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme.js"></script>
+    <style>
+      /* Shown until the app has loaded, in the saved theme. */
+      html { background: #f3f7f6; }
+      html[data-theme='dark'] { background: #0b1618; }
+      .boot { min-height: 100dvh; display: grid; place-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot"><img src="/favicon.svg" alt="Tea Bench" width="72" height="72" /></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

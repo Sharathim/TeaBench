@@ -1,0 +1,28 @@
+.settings,
+.settings-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.logo-preview {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+}
+@media (min-width: 900px) {
+  .settings {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    max-width: 960px;
+    gap: 18px;
+  }
+}

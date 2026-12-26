@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Each shop lives at /shops/{owner's user id}. Only that signed-in owner can
+// read or change anything inside it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /shops/{owner} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == owner;
+      }
+
+      allow read, write: if isOwner();
+
+      match /items/{item} {
+        allow read, write: if isOwner();
+
+        match /log/{entry} {
+          allow read, create: if isOwner();
+        }
+      }
+
+      match /bills/{bill} {
+        allow read, create: if isOwner();
+        // A saved bill can only be cancelled, and only once. This stops two
+        // devices from putting the same stock back twice.
+        allow update: if isOwner()
+          && resource.data.status == 'paid'
+          && request.resource.data.status == 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAt']);
+      }
+
+      match /expenses/{expense} {
+        allow read, create: if isOwner();
+        // Must still exist, so its amount is never taken off the reports twice.
+        allow delete: if isOwner() && resource != null;
+      }
+
+      // Running totals that make the reports fast.
+      match /days/{day} {
+        allow read, write: if isOwner();
+      }
+      match /months/{month} {
+        allow read, write: if isOwner();
+      }
+    }
+  }
+}

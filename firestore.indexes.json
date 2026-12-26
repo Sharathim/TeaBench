@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "days", "fieldPath": "items", "indexes": [] },
+    { "collectionGroup": "days", "fieldPath": "slots", "indexes": [] },
+    { "collectionGroup": "months", "fieldPath": "items", "indexes": [] },
+    { "collectionGroup": "months", "fieldPath": "slots", "indexes": [] },
+    { "collectionGroup": "bills", "fieldPath": "lines", "indexes": [] }
+  ]
+}

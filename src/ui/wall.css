@@ -1,0 +1,70 @@
+.wall {
+  --stripe: 58%;
+  position: relative;
+  overflow: hidden;
+  color: var(--on-wall);
+  background: linear-gradient(
+    var(--wall-up) var(--stripe),
+    var(--wall-line) var(--stripe) calc(var(--stripe) + 3px),
+    var(--wall-lo) calc(var(--stripe) + 3px)
+  );
+}
+.scene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.scene svg {
+  width: 100%;
+  height: auto;
+}
+.scene-tea {
+  transition: transform 0.9s cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.steam {
+  opacity: 0.4;
+}
+.steam path {
+  animation: steam 3.4s ease-in-out 4;
+}
+.steam path:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 0.9s;
+}
+@keyframes steam {
+  0% {
+    transform: translateY(8px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6px);
+    opacity: 0.2;
+  }
+}
+/* A tea-bag label, hung on its string from the rim of the glass */
+.tea-tag {
+  position: absolute;
+  left: 74%;
+  top: 35.500%;
+  transform: translateX(-50%) rotate(3deg);
+  transform-origin: top;
+  display: grid;
+  justify-items: center;
+  padding: 7px 10px 6px;
+  border-radius: 4px;
+  background: #fdf3dc;
+  color: #3a2300;
+  font-size: 0.8125rem;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 22%);
+}
+.tea-tag strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
